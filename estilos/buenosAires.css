@@ -1,0 +1,247 @@
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:wght@400;700&display=swap');
+
+.playfair-display {
+    font-family: "Playfair Display", serif;
+    font-optical-sizing: auto;
+    font-weight: 700;
+    font-style: normal;
+}
+
+.lato-regular {
+    font-family: "Lato", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+}
+
+.lato-bold {
+    font-family: "Lato", sans-serif;
+    font-weight: 700;
+    font-style: normal;
+}
+
+
+body{
+    background-color: #e8e7e9;
+    font-family: 'Lato', sans-serif;
+    color: #333;
+    margin: 0;
+}
+
+h1{
+    font-family: 'Playfair Display', serif;
+    text-align: center;
+    font-size: 2.5em;
+    margin-top: 1.5em;    
+    margin-bottom: 0.5em; 
+    margin-left: 0;       
+    margin-right: 0;
+    padding: 1em 0;
+}
+
+
+h2,h3,h4{
+    font-family: 'Playfair Display', serif;
+    text-align: left;
+    margin-top: 1.5em;    
+    margin-bottom: 0.5em; 
+    margin-left: 0;       
+    margin-right: 0;
+}
+
+
+.intro{
+    margin: 1em auto; 
+    max-width: 900px;
+    text-align: center;
+    padding-bottom: 4em;
+}
+
+
+.menu{
+    text-align: center;
+    padding-bottom:1em;
+    padding: 1em 0;
+    background-color:  #8d5d96;
+}
+
+.menu p{
+    color: white;
+    text-decoration: none;
+    padding: 0 15px;
+    font-weight: bold;
+}
+
+.menu p a{
+    color: white;
+    text-decoration: none;
+    padding: 0 15px;
+    font-weight: bold;
+}
+
+
+section{
+    max-width: 1000px;
+    margin: 2em auto;
+    padding: 2.5em;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+
+.s1, .s3{
+    background-color: #fff; 
+}
+
+.s2, .s4{
+    background-color: #f0c6f7;
+}
+
+.contenedor{
+    clear: both;
+    text-align: left; 
+    padding-top: 2em; 
+    padding-left: 0;
+}
+
+.contenedorFinal{
+    clear: both;        
+    text-align: left;   
+    padding-top: 1em;
+}
+
+.contenedorFinal a {
+    color: #8d5d96;    
+    font-weight: bold;
+}
+
+.info{
+    text-align: justify;
+    margin-top: 1.5em;    
+    margin-bottom: 0.5em; 
+    margin-left: 0;       
+    margin-right: 0;
+}
+
+
+img{
+    width: 300px;
+    border: 15px solid #ffffff;
+    box-shadow: 10px 10px 20px rgba(0, 0, 0, 0.5);
+    margin: 2em;
+}
+.imgPar{
+    float: right;
+}
+
+.imgImpar{
+    float: left;
+}
+
+
+.espacio{
+    clear: both;
+}
+
+footer{
+    background-color: #222;
+    color: #ccc;
+    text-align: center;
+    padding: 2em;
+    font-size: 0.9em;
+}
+
+.aFooter{
+    color: white;
+}
+
+.aboutMe{
+    max-width: 800px; 
+    margin: 0 auto; 
+    padding: 20px; 
+    line-height: 1.6;
+}
+
+.mafalda{
+    width: 200px;
+}
+.gld{
+    text-align: center;
+    color: #8d5d96;
+}
+
+
+.login {
+    text-align: right; 
+    padding-top: 15px;
+    padding-right: 20px;
+}
+
+.login a {
+    background-color: #8d5d96;
+    color: white; 
+    text-decoration: none; 
+    padding: 8px 16px;
+    border-radius: 5px; 
+    font-weight: bold;
+    font-size: 0.9em;
+}
+
+.crearCuenta{
+    text-align: center;
+}
+
+
+.caja {
+    max-width: 450px;
+    margin-bottom: 2em;
+}
+
+.mensajeError {
+            color: red;
+            font-weight: bold;
+            margin-bottom: 15px;
+}
+
+.mensajeExito {
+            color: rgb(6, 136, 34);
+            font-weight: bold;
+            margin-top: 15px;
+            margin-bottom: 15px;
+            text-align: center;
+}
+
+
+
+label{
+    font-size: 0.5;
+    font-weight: 500;
+    font-family: 'Lato', sans-serif;
+}
+
+input[type="text"], input[type="email"], input[type="date"], input[type="password"] {
+    width: 50%; 
+    padding: 5px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box; 
+    font-family: 'Lato', sans-serif;
+    font-size: 0.5;
+}
+
+.obligatorios{
+    font-style: italic;
+    font-size: smaller;
+}
+
+.btn-enviar {
+    background-color: #8d5d96; 
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 5px;
+    font-size: 1.1em;
+    font-family: 'Lato', sans-serif;
+    width: 100%;
+    font-weight: bold;
+}

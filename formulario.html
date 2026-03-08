@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="estilos/buenosAires.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    <title>Formulario</title>
+</head>
+<body>
+    <h2 class="crearCuenta">Crear Cuenta</h2>
+    <section  class="s1 caja">
+        <h3>Completar el siguiente formulario</h3>
+        <form id="miFormulario" method="post">
+            <div>
+                <label for="apellido1">Primer apellido*:</label>
+                <input type="text" id="apellido1" required/>  
+            </div>
+            <div>
+                <label for="apellido2">Segundo apellido:</label>
+                <input type="text" id="apellido2" />
+            </div>
+            <div>
+                <label for="nombres">Nombres:*</label>
+                <input type="text" id="nombres" />
+            </div>
+            <div>
+                <label for="nacimiento">Fecha de nacimiento:*</label>
+                <input type="date" id="nacimiento" required />
+            </div>
+            <div>
+                <label for="mail">E-mail:*</label>
+                <input type="email" id="mail" required/>
+            </div>
+            <div id="password">
+            <div>
+                <label for="contrasena">Contraseña:*</label>
+                <input type="password" id="contrasena" required/> 
+            </div>
+            <div>
+                <label for="contrasenaRep">Repetir contraseña:*</label>
+                <input type="password" id="contrasenaRep" required/>
+            </div>
+            <p class="obligatorios">* Campos obligatorios</p>
+            </div>
+            <div id="mensajeError" class="mensajeError"></div>
+            <div class="button">
+                <br>
+                <button type="submit" class="btn-enviar">Crear cuenta</button>
+            </div>
+            <div id="mensajeExito" class="mensajeExito"> <br> </div>
+        </form>
+    </section>
+
+    <script>
+        // 1) Función principal
+        document.getElementById("miFormulario").addEventListener("submit", function(e) {
+        e.preventDefault(); 
+
+        // Capturo los valores que se fueron llenando en el formulario y los guardo en una variable
+        let nombre = document.getElementById("nombres").value;
+        let apellido1 = document.getElementById("apellido1").value;
+        let fecha = document.getElementById("nacimiento").value;
+        let email = document.getElementById("mail").value;
+        let pass1 = document.getElementById("contrasena").value;
+        let pass2 = document.getElementById("contrasenaRep").value;
+        
+        // Se limpan lo errores anteriores
+        let msjError = document.getElementById("mensajeError");
+        msjError.textContent = "";
+        msjError.style.color = "red";
+
+        
+        // Validacion: Comprobación de que los campos obligatorios (todos menos apellido 2) no están vacíos
+        if (nombre.trim() === "" || apellido1.trim() === "" || fecha === "" || email.trim() === "" || pass1.trim() === "" || pass2.trim() === "") {
+            msjError.textContent ="Error: debe completar todos los datos obligatorios";
+            return;
+        }
+    
+        // Validacion: Formato de la dirección de correo electrónico: texto + @ + texto + . + texto
+        let regexEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!regexEmail.test(email)) {
+            msjError.textContent ="Error: Por favor, introduce un correo válido.";
+            return;
+        }
+        
+        // Validacion de edad
+        const fechaNacimiento = new Date(fecha);
+        const fechaActual = new Date();
+
+        // Validación: La fecha de nacimiento no puede ser futura a la fecha actual
+        if (fechaNacimiento > fechaActual) {
+            msjError.textContent ="Error: La fecha de nacimiento no puede ser futura a la fecha actual.";
+            return;
+        }
+
+        // Validación: El usuario debe ser mayor de edad para darse de alta.
+
+        let edad = fechaActual.getFullYear() - fechaNacimiento.getFullYear();
+        const mes = fechaActual.getMonth() - fechaNacimiento.getMonth();
+        
+        if (mes < 0 || (mes === 0 && fechaActual.getDate() < fechaNacimiento.getDate())) {
+            edad--;
+        }
+
+        if (edad < 18) {
+            msjError.textContent = "Error: El usuario debe ser mayor de edad";
+            return;
+        }
+        
+        // Validacion de Contraseñas 
+        if (pass1.length < 8) {  // si tiene menos de 8 caracteres da error
+            msjError.textContent ="Error: La contraseña debe tener al menos 8 caracteres.";
+            return;
+        }
+        if (pass1 !== pass2) { // si son distintas da error
+            msjError.textContent ="Error: Las contraseñas no coinciden.";
+            return;
+        }
+
+        // Si no tienen ningun error muestra el mensaje de éxito
+        document.getElementById("mensajeExito").textContent ="¡Se ha creado con éxito la cuenta de " + nombre + " " + apellido1 + "!" ;
+        document.body.style.backgroundColor = "#c790d1";   // Cambia el color de fondo de la página
+    });
+
+</script>
+
+
+
+<footer>por Gabriela Luz Delgado - <a href="index.html" class="aFooter" >Volver a Museos</a></footer>     
+</body>
+</html>
